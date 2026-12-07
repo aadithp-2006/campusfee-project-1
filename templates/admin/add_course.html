@@ -1,0 +1,763 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="/add_course_post/{{ id }}">#}
+{#  <div align="center">#}
+{#    <table width="444" border="1">#}
+{#      <tr>#}
+{#        <th width="96" scope="row">Course Name</th>#}
+{#        <td width="332"><label for="textfield"></label>#}
+{#        <input type="text" name="textfield" id="textfield" required  pattern="^[a-zA-Z\s]{2,50}$" required#}
+{#         oninvalid="this.setCustomValidity('Please enter a valid course name (2-50 letters only)')"#}
+{#         oninput="this.setCustomValidity('')" /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th scope="row"><p>Duration (years)</p></th>#}
+{#        <th scope="row"><label for="textfield2"></label>#}
+{#          <div align="left">#}
+{#            <input type="number" name="textfield2" id="textfield2"   min="1" max="5" required#}
+{#         oninvalid="this.setCustomValidity('Please enter a valid age (1000-12000)')"#}
+{#         oninput="this.setCustomValidity('')"/>#}
+{#        </div></th>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th scope="row"><p>Description</p></th>#}
+{#        <th scope="row"><label for="textarea"></label>#}
+{#        <textarea name="textarea" id="textarea" cols="45" rows="5" pattern="^[a-zA-Z\s]{2,50}$" required#}
+{#         oninvalid="this.setCustomValidity('Please enter a valid name (2-50 letters only)')"#}
+{#         oninput="this.setCustomValidity('')"></textarea></th>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th height="71" colspan="2" scope="row"><label for="textfield2"></label>#}
+{#        <input type="submit" name="button" id="button" value="Add" /></th>#}
+{#      </tr>#}
+{#    </table>#}
+{#  </div>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Add Course</title>
+<script src="/_sdk/element_sdk.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .input-field {
+      transition: all 0.3s ease;
+    }
+    .input-field:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px -8px rgba(254, 141, 198, 0.4);
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #fe8dc6 0%, #fed1c7 100%);
+      transition: all 0.3s ease;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px rgba(254, 141, 198, 0.5);
+    }
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+    .form-card {
+      animation: slideUp 0.6s ease-out;
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .icon-container {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+    .input-group {
+      position: relative;
+    }
+    .input-group label {
+      transition: all 0.3s ease;
+    }
+    .floating-shapes {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+    }
+    .shape-1 {
+      width: 300px;
+      height: 300px;
+      background: #fe8dc6;
+      top: -100px;
+      right: -100px;
+    }
+    .shape-2 {
+      width: 200px;
+      height: 200px;
+      background: #fed1c7;
+      bottom: -50px;
+      left: -50px;
+    }
+    .shape-3 {
+      width: 150px;
+      height: 150px;
+      background: #ffc2d6;
+      top: 50%;
+      left: 10%;
+    }
+    .success-message {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    /* New Animations */
+    .form-header {
+      animation: headerSlideDown 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes headerSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .icon-badge {
+      animation: iconBounce 2.5s ease-in-out infinite;
+    }
+    @keyframes iconBounce {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.15) translateY(-8px); }
+    }
+    .input-group {
+      animation: slideInLeft 0.6s ease-out backwards;
+    }
+    .input-group:nth-child(1) { animation-delay: 0.1s; }
+    .input-group:nth-child(2) { animation-delay: 0.2s; }
+    .input-group:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .input-field {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .input-field:hover {
+      animation: inputHoverLift 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes inputHoverLift {
+      from {
+        border-color: #e5e7eb;
+        transform: translateY(0) scale(1);
+        box-shadow: 0 4px 15px -3px rgba(254, 141, 198, 0);
+        background-color: #f9fafb;
+      }
+      to {
+        border-color: #fec5d9;
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 16px 40px -8px rgba(254, 141, 198, 0.4);
+        background-color: #fafafa;
+      }
+    }
+    .input-field:focus {
+      animation: inputFocusGlow 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes inputFocusGlow {
+      from {
+        border-color: #e5e7eb;
+        transform: translateY(0) scale(1);
+        box-shadow: 0 4px 15px -3px rgba(254, 141, 198, 0);
+        background-color: #f9fafb;
+      }
+      to {
+        border-color: #ffc2d6;
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 16px 40px -8px rgba(254, 141, 198, 0.6);
+        background-color: #ffffff;
+      }
+    }
+    .input-field::placeholder {
+      animation: placeholderFade 0.8s ease;
+    }
+    @keyframes placeholderFade {
+      from {
+        opacity: 0.3;
+      }
+      to {
+        opacity: 0.6;
+      }
+    }
+    .input-label-icon {
+      animation: labelIconBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+    .input-group:nth-child(1) .input-label-icon { animation-delay: 0.2s; }
+    .input-group:nth-child(2) .input-label-icon { animation-delay: 0.3s; }
+    .input-group:nth-child(3) .input-label-icon { animation-delay: 0.4s; }
+    @keyframes labelIconBounce {
+      from {
+        opacity: 0;
+        transform: scale(0) rotate(-45deg);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+    .input-label-icon:hover {
+      animation: iconSpin 0.6s ease-in-out;
+    }
+    @keyframes iconSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    /* Hover Effects for All Elements */
+    .input-group:hover {
+      animation: groupGlow 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes groupGlow {
+      from {
+        filter: drop-shadow(0 0 0px rgba(254, 141, 198, 0)) brightness(1);
+        transform: scale(1);
+      }
+      to {
+        filter: drop-shadow(0 0 20px rgba(254, 141, 198, 0.4)) brightness(1.05);
+        transform: scale(1.01);
+      }
+    }
+    label {
+      transition: all 0.3s ease;
+    }
+    .input-group label:hover {
+      animation: labelHoverMorph 0.8s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+    }
+    @keyframes labelHoverMorph {
+      0% {
+        color: #374151;
+        transform: perspective(800px) rotateX(0deg) rotateY(0deg) scale(1);
+        filter: blur(0px);
+        text-shadow: none;
+      }
+      25% {
+        color: #fe8dc6;
+        transform: perspective(800px) rotateX(5deg) rotateY(-8deg) scale(1.02);
+        filter: blur(0.2px);
+        text-shadow: 0 0 8px rgba(254, 141, 198, 0.3);
+      }
+      50% {
+        color: #fed1c7;
+        transform: perspective(800px) rotateX(-3deg) rotateY(8deg) scale(1.04);
+        filter: blur(0.4px);
+        text-shadow: 0 0 12px rgba(254, 209, 199, 0.5);
+      }
+      75% {
+        color: #fe8dc6;
+        transform: perspective(800px) rotateX(2deg) rotateY(-4deg) scale(1.02);
+        filter: blur(0.2px);
+        text-shadow: 0 0 10px rgba(254, 141, 198, 0.4);
+      }
+      100% {
+        color: #fe8dc6;
+        transform: perspective(800px) rotateX(0deg) rotateY(0deg) scale(1);
+        filter: blur(0px);
+        text-shadow: 0 0 14px rgba(254, 141, 198, 0.6);
+      }
+    }
+    .input-label-icon {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .input-label-icon:hover {
+      animation: iconHoverBounce 0.6s ease-in-out forwards !important;
+      background: linear-gradient(135deg, rgba(254, 141, 198, 0.2), rgba(254, 209, 199, 0.2)) !important;
+    }
+    @keyframes iconHoverBounce {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(90deg) scale(1.1); }
+      50% { transform: rotate(180deg) scale(1); }
+      75% { transform: rotate(270deg) scale(1.1); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .form-card {
+      transition: all 0.4s ease;
+    }
+    .form-card:hover {
+      box-shadow: 0 30px 60px -12px rgba(254, 141, 198, 0.3);
+    }
+    .form-header {
+      position: relative;
+      overflow: hidden;
+    }
+    .form-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.6s ease;
+      pointer-events: none;
+    }
+    .form-header:hover::before {
+      left: 100%;
+    }
+    .submit-btn {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .submit-btn:hover {
+      animation: buttonHoverExpand 0.5s ease-out forwards;
+    }
+    @keyframes buttonHoverExpand {
+      from {
+        transform: translateY(-2px) scale(1);
+        filter: drop-shadow(0 8px 20px rgba(254, 141, 198, 0.3));
+      }
+      to {
+        transform: translateY(-8px) scale(1.05);
+        filter: drop-shadow(0 16px 40px rgba(254, 141, 198, 0.6));
+      }
+    }
+    .submit-btn svg {
+      transition: all 0.4s ease;
+    }
+    .submit-btn:hover svg {
+      animation: iconBounceUp 0.6s ease-in-out infinite;
+    }
+    @keyframes iconBounceUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .submit-btn span {
+      transition: all 0.3s ease;
+    }
+    .submit-btn:hover span {
+      animation: textWave 0.6s ease-in-out;
+    }
+    @keyframes textWave {
+      0%, 100% { transform: translateY(0); }
+      25% { transform: translateY(-3px); }
+      75% { transform: translateY(-3px); }
+    }
+    h1 {
+      transition: all 0.3s ease;
+    }
+    .form-header:hover h1 {
+      animation: titleHoverScale 0.4s ease-out forwards;
+    }
+    @keyframes titleHoverScale {
+      from {
+        transform: scale(1);
+        letter-spacing: 0;
+      }
+      to {
+        transform: scale(1.05);
+        letter-spacing: 0.5px;
+      }
+    }
+    .icon-badge {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .form-header:hover .icon-badge {
+      animation: badgeHoverSpin 0.8s ease-in-out forwards;
+    }
+    @keyframes badgeHoverSpin {
+      0% { transform: scale(1) rotateZ(0deg); }
+      50% { transform: scale(1.15) rotateZ(180deg); }
+      100% { transform: scale(1) rotateZ(360deg); }
+    }
+    .success-message:hover {
+      animation: successHoverPulse 0.6s ease-out forwards;
+    }
+    @keyframes successHoverPulse {
+      from {
+        transform: scale(1);
+        filter: drop-shadow(0 4px 12px rgba(34, 197, 94, 0.2));
+      }
+      to {
+        transform: scale(1.02);
+        filter: drop-shadow(0 8px 24px rgba(34, 197, 94, 0.4));
+      }
+    }
+    .form-footer {
+      transition: all 0.3s ease;
+    }
+    .form-footer:hover {
+      animation: footerHoverFade 0.4s ease-out forwards;
+    }
+    @keyframes footerHoverFade {
+      from {
+        color: #9ca3af;
+        transform: translateY(0);
+      }
+      to {
+        color: #6b7280;
+        transform: translateY(-2px);
+      }
+    }
+    /* Form container hover effect */
+    form {
+      transition: all 0.3s ease;
+    }
+    form:hover {
+      animation: formContainerGlow 0.4s ease-out forwards;
+    }
+    @keyframes formContainerGlow {
+      from {
+        filter: brightness(1);
+      }
+      to {
+        filter: brightness(1.02);
+      }
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #fe8dc6 0%, #fed1c7 100%);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: submitButtonSlideUp 0.7s ease-out 0.6s backwards;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes submitButtonSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+    .submit-btn:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 16px 40px -12px rgba(254, 141, 198, 0.6);
+    }
+    .submit-btn:active {
+      transform: translateY(-2px) scale(0.98);
+      animation: buttonPulse 0.4s ease;
+    }
+    @keyframes buttonPulse {
+      0% { box-shadow: 0 8px 20px -6px rgba(254, 141, 198, 0.6); }
+      50% { box-shadow: 0 12px 35px -10px rgba(254, 141, 198, 0.8); }
+      100% { box-shadow: 0 8px 20px -6px rgba(254, 141, 198, 0.6); }
+    }
+    .form-footer {
+      animation: fadeInUp 0.6s ease-out 0.8s backwards;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+    }
+    .shape-1 {
+      width: 300px;
+      height: 300px;
+      background: #fe8dc6;
+      top: -100px;
+      right: -100px;
+      animation: floatShape1 6s ease-in-out infinite;
+    }
+    @keyframes floatShape1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-30px, -30px) scale(1.1); }
+    }
+    .shape-2 {
+      width: 200px;
+      height: 200px;
+      background: #fed1c7;
+      bottom: -50px;
+      left: -50px;
+      animation: floatShape2 7s ease-in-out infinite;
+    }
+    @keyframes floatShape2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(20px, 30px) scale(1.15); }
+    }
+    .shape-3 {
+      width: 150px;
+      height: 150px;
+      background: #ffc2d6;
+      top: 50%;
+      left: 10%;
+      animation: floatShape3 8s ease-in-out infinite;
+    }
+    @keyframes floatShape3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(15px, -20px) scale(1.12); }
+    }
+    .success-message {
+      animation: successSlideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes successSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .success-checkmark {
+      animation: checkmarkDraw 0.6s ease-out;
+    }
+    @keyframes checkmarkDraw {
+      from {
+        transform: scale(0) rotate(-45deg);
+      }
+      to {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="min-h-screen w-full" style="background: linear-gradient(135deg, #fff5f9 0%, #fef1ef 50%, #fff5f9 100%);">
+  <div class="floating-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="min-h-screen w-full flex items-center justify-center p-4 relative z-10">
+    <div class="form-card w-full max-w-lg bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="form-header bg-gradient-to-r from-[#fe8dc6] via-[#fed1c7] to-[#fed1c7] p-8 text-center">
+        <div class="icon-badge inline-flex items-center justify-center w-20 h-20 bg-white/20 rounded-2xl mb-4 backdrop-blur-sm">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <h1 id="form-title" class="text-3xl font-bold text-white mb-2">Add Course</h1>
+        <p class="text-white/80 text-sm">Enter the course details below</p>
+      </div>
+
+      <!-- Form -->
+      <form id="form1" name="form1" method="post" action="/add_course_post/{{ id }}" class="p-8 space-y-6">
+        <!-- Course Name -->
+        <div class="input-group">
+          <label for="textfield" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+            <span class="input-label-icon w-8 h-8 bg-[#fe8dc6]/10 rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4 text-[#fe8dc6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </span>
+            Course Name
+          </label>
+          <input type="text" name="textfield" id="textfield" pattern="^[a-zA-Z\s]{2,50}$" required placeholder="Enter course name"
+            class="input-field w-full px-5 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#fe8dc6] focus:bg-white"
+            oninvalid="this.setCustomValidity('Please enter a valid course name (2-50 letters only)')"
+            oninput="this.setCustomValidity('')"/>
+        </div>
+
+        <!-- Duration -->
+        <div class="input-group">
+          <label for="textfield2" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+            <span class="input-label-icon w-8 h-8 bg-[#fed1c7]/10 rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4 text-[#fed1c7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </span>
+            Duration (years)
+          </label>
+          <input type="number" name="textfield2" id="textfield2" min="1" max="5" required placeholder="Enter duration in years (1-5)"
+            class="input-field w-full px-5 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#fed1c7] focus:bg-white"
+            oninvalid="this.setCustomValidity('Please enter a valid duration (1-5 years)')"
+            oninput="this.setCustomValidity('')"/>
+        </div>
+
+        <!-- Description -->
+        <div class="input-group">
+          <label for="textarea" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+            <span class="input-label-icon w-8 h-8 bg-[#ffc2d6]/10 rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4 text-[#ffc2d6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+              </svg>
+            </span>
+            Description
+          </label>
+          <textarea name="textarea" id="textarea" pattern="^[a-zA-Z\s]{2,50}$" required placeholder="Enter course description"
+            class="input-field w-full px-5 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#ffc2d6] focus:bg-white min-h-[120px] resize-none"
+            oninvalid="this.setCustomValidity('Please enter a valid description (2-50 letters only)')"
+            oninput="this.setCustomValidity('')"></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="button" class="submit-btn w-full py-4 px-6 text-white font-bold text-lg rounded-xl flex items-center justify-center gap-3 mt-8">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+          </svg>
+          <span id="submit-text">Add Course</span>
+        </button>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="success-message text-center p-4 bg-green-50 rounded-xl border-2 border-green-200">
+          <div class="flex items-center justify-center gap-2 text-green-600 font-semibold">
+            <svg class="success-checkmark w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            Course added successfully!
+          </div>
+        </div>
+      </form>
+
+      <!-- Footer -->
+      <div class="form-footer px-8 pb-6 text-center">
+        <p class="text-gray-400 text-sm">All fields are required</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultConfig = {
+      form_title: 'Add Course',
+      submit_button_text: 'Add Course',
+      primary_color: '#fe8dc6',
+      secondary_color: '#fed1c7',
+      background_color: '#fff5f9',
+      text_color: '#1f2937',
+      accent_color: '#ffc2d6'
+    };
+
+    let config = { ...defaultConfig };
+
+    async function onConfigChange(newConfig) {
+      config = { ...config, ...newConfig };
+
+      const titleEl = document.getElementById('form-title');
+      if (titleEl) {
+        titleEl.textContent = config.form_title || defaultConfig.form_title;
+      }
+
+      const submitTextEl = document.getElementById('submit-text');
+      if (submitTextEl) {
+        submitTextEl.textContent = config.submit_button_text || defaultConfig.submit_button_text;
+      }
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              cfg.primary_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['form_title', cfg.form_title || defaultConfig.form_title],
+        ['submit_button_text', cfg.submit_button_text || defaultConfig.submit_button_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+</body>
+</html>

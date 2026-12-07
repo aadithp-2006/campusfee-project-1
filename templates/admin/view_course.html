@@ -1,0 +1,154 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="">#}
+{#  <div align="center">#}
+{#    <table width="490" border="1">#}
+{#      <tr>#}
+{#        <th width="26" scope="col">S no</th>#}
+{#        <th width="63" scope="col">Name</th>#}
+{#        <th width="92" scope="col">Duration</th>#}
+{#        <th width="154" scope="col">Description</th>#}
+{#        <th width="121" scope="col">Action</th>#}
+{#        <th width="121" scope="col">Add fees</th>#}
+{#          <th width="99" scope="col">add notification college fee</th>#}
+{##}
+{#      </tr>#}
+{#      <tr>#}
+{#        {% for i in data %}#}
+{#      <tr>#}
+{#        <td>{{ forloop.counter }}</td>#}
+{#        <td>{{ i.name }}</td>#}
+{#          <td>{{ i.duration }}</td>#}
+{#          <td>{{ i.description}}</td>#}
+{##}
+{#        <td><p align="center"><a href="/edit_course/{{ i.id }}">Edit </a></p>#}
+{#        <p align="center"><a href="/delete_course/{{ i.id }}">Delete</a></p></td>#}
+{#      <td><p align="center"><a href="/add_course_fee/{{ i.id }}">Add fees</a></p></td>#}
+{#      <td><p><a href="/add_notification_college_fee/{{ i.id }}">Add notification college fee</a></p></td>#}
+{#      </tr>#}
+{#        {% endfor %}#}
+{#      </tr>#}
+{#    </table>#}
+{#  </div>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Course Details</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #061a3a, #020c1f);
+    color: #ffffff;
+}
+
+.table-container {
+    width: 90%;
+    margin: 50px auto;
+    background: #081b3d;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #0b2a5b;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+    border-bottom: 1px solid #1e3f75;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    border-bottom: 1px solid #142e5c;
+    color: #dbe7ff;
+}
+
+tr:hover {
+    background: #102f63;
+}
+
+a {
+    color: #4da3ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.action-links p {
+    margin: 4px 0;
+}
+</style>
+</head>
+
+<body>
+
+<form id="form1" name="form1" method="post" action="">
+  <div class="table-container">
+    <table>
+      <tr>
+        <th>S No</th>
+        <th>Name</th>
+        <th>Duration</th>
+        <th>Description</th>
+        <th>Action</th>
+        <th>Add Fees</th>
+        <th>Add Notification College Fee</th>
+      </tr>
+
+      {% for i in data %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.name }}</td>
+        <td>{{ i.duration }}</td>
+        <td>{{ i.description }}</td>
+        <td class="action-links">
+          <p><a href="/edit_course/{{ i.id }}">EDIT</a></p>
+          <p><a href="/delete_course/{{ i.id }}">DELETE</a></p>
+        </td>
+        <td>
+          <p><a href="/add_course_fee/{{ i.id }}">ADD FEE</a></p>
+        </td>
+        <td>
+          <p><a href="/add_notification_college_fee/{{ i.id }}">ADD NOTIFICATION COLLEGE FEE</a></p>
+        </td>
+      </tr>
+      {% endfor %}
+
+    </table>
+  </div>
+</form>
+
+</body>
+</html>
+

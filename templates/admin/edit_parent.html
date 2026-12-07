@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="/edit_parent_post/{{ data.id }}">
+  <div align="center">
+    <table width="390" border="1">
+      <tr>
+        <th width="102" scope="row">Name</th>
+        <td width="272"><label for="textfield"></label>
+        <input type="text" name="textfield" id="textfield" value="{{ data.name }} "></td>
+      </tr>
+      <tr>
+        <th height="69" scope="row">Phone number</th>
+        <td><label for="textfield2"></label>
+        <input type="text" name="textfield2" id="textfield2" value="{{ data.phone_no }}"></td>
+      </tr>
+      <tr>
+        <th scope="row">Email</th>
+        <td><label for="textfield3"></label>
+        <input type="text" name="textfield3" id="textfield3" value="{{ data.email }}"></td>
+      </tr>
+      <tr>
+        <th scope="row">Place</th>
+        <td><label for="textfield4"></label>
+        <input type="text" name="textfield4" id="textfield4" value="{{ data.place }}"></td>
+      </tr>
+      <tr>
+        <th height="41" scope="row">Post</th>
+        <td><label for="textfield5"></label>
+        <input type="text" name="textfield5" id="textfield5" value="{{ data.post }}"></td>
+      </tr>
+      <tr>
+        <th scope="row">Pin</th>
+        <td><label for="textfield6"></label>
+        <input type="text" name="textfield6" id="textfield6" value="{{ data.pin }}"></td>
+      </tr>
+      <tr>
+        <th height="44" scope="row">Course</th>
+        <td><select name="jumpMenu" id="jumpMenu" onchange="MM_jumpMenu('parent',this,0)">
+          <option>item1</option>
+        </select></td>
+      </tr>
+      <tr>
+        <th height="43" colspan="2" scope="row"><input type="submit" name="button" id="button" value="Edit" /></th>
+      </tr>
+    </table>
+  </div>
+</form>
+</body>
+</html>

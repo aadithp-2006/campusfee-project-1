@@ -1,0 +1,429 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="/login_home" >#}
+{#  <div align="center">#}
+{#    <table width="378" border="0">#}
+{#      <tr>#}
+{#        <th width="171" scope="row">User name</th>#}
+{#        <td width="191"><label for="textfield2"></label>#}
+{#          <input type="text" name="textfield2" id="textfield2" requires/></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th scope="row">Password</th>#}
+{#        <td><label for="textfield3"></label>#}
+{#          <input type="password" name="textfield3" id="textfield3" required/></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th colspan="2" scope="row"><input type="submit" name="button" id="button" value="login" />#}
+{#             </tr>#}
+{#        </th>#}
+{#         <tr>#}
+{#        <th colspan="2" scope="row">#}
+{#            <a href="/forgotpassword">forget password</a>#}
+{#             </tr>#}
+{#        </th>#}
+{#      </tr>#}
+{#    </table>#}
+{#  </div>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+
+
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Login Page</title>#}
+{#<style type="text/css">#}
+{#    * {#}
+{#        margin: 0;#}
+{#        padding: 0;#}
+{#        box-sizing: border-box;#}
+{#        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;#}
+{#    }#}
+{##}
+{#    body {#}
+{#        background: #f5f7fa;#}
+{#        min-height: 100vh;#}
+{#        display: flex;#}
+{#        justify-content: center;#}
+{#        align-items: center;#}
+{#        padding: 20px;#}
+{#    }#}
+{##}
+{#    .login-card {#}
+{#        background: white;#}
+{#        border-radius: 12px;#}
+{#        box-shadow: 0 4px 20px rgba(0,0,0,0.08);#}
+{#        width: 100%;#}
+{#        max-width: 400px;#}
+{#        padding: 40px;#}
+{#    }#}
+{##}
+{#    .login-title {#}
+{#        text-align: center;#}
+{#        margin-bottom: 30px;#}
+{#    }#}
+{##}
+{#    .login-title h1 {#}
+{#        color: #2d3748;#}
+{#        font-size: 24px;#}
+{#        font-weight: 600;#}
+{#        margin-bottom: 8px;#}
+{#    }#}
+{##}
+{#    .login-title p {#}
+{#        color: #718096;#}
+{#        font-size: 14px;#}
+{#    }#}
+{##}
+{#    .form-row {#}
+{#        margin-bottom: 24px;#}
+{#    }#}
+{##}
+{#    .form-row label {#}
+{#        display: block;#}
+{#        color: #4a5568;#}
+{#        font-weight: 500;#}
+{#        margin-bottom: 6px;#}
+{#        font-size: 14px;#}
+{#    }#}
+{##}
+{#    .form-input {#}
+{#        width: 100%;#}
+{#        padding: 12px 16px;#}
+{#        border: 1px solid #e2e8f0;#}
+{#        border-radius: 8px;#}
+{#        font-size: 15px;#}
+{#        transition: all 0.2s;#}
+{#        background: #f7fafc;#}
+{#    }#}
+{##}
+{#    .form-input:focus {#}
+{#        outline: none;#}
+{#        border-color: #4299e1;#}
+{#        background: white;#}
+{#        box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);#}
+{#    }#}
+{##}
+{#    .login-btn {#}
+{#        width: 100%;#}
+{#        background: #4299e1;#}
+{#        color: white;#}
+{#        border: none;#}
+{#        padding: 14px;#}
+{#        border-radius: 8px;#}
+{#        font-size: 15px;#}
+{#        font-weight: 500;#}
+{#        cursor: pointer;#}
+{#        transition: background 0.2s;#}
+{#        margin-top: 10px;#}
+{#    }#}
+{##}
+{#    .login-btn:hover {#}
+{#        background: #3182ce;#}
+{#    }#}
+{##}
+{#    .forgot-link {#}
+{#        text-align: center;#}
+{#        margin-top: 20px;#}
+{#        padding-top: 20px;#}
+{#        border-top: 1px solid #edf2f7;#}
+{#    }#}
+{##}
+{#    .forgot-link a {#}
+{#        color: #4299e1;#}
+{#        text-decoration: none;#}
+{#        font-size: 14px;#}
+{#    }#}
+{##}
+{#    .forgot-link a:hover {#}
+{#        text-decoration: underline;#}
+{#    }#}
+{##}
+{#    /* Responsive adjustments */#}
+{#    @media (max-width: 480px) {#}
+{#        .login-card {#}
+{#            padding: 30px 20px;#}
+{#        }#}
+{##}
+{#        body {#}
+{#            padding: 10px;#}
+{#        }#}
+{#    }#}
+{#</style>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#    <div class="login-card">#}
+{#        <div class="login-title">#}
+{#            <h1>Sign In</h1>#}
+{#            <p>Enter your credentials to continue</p>#}
+{#        </div>#}
+{##}
+{#        <form id="form1" name="form1" method="post" action="/login_home">#}
+{#            <div class="form-row">#}
+{#                <label for="textfield2">User name</label>#}
+{#                <input type="text"#}
+{#                       name="textfield2"#}
+{#                       id="textfield2"#}
+{#                       required#}
+{#                       placeholder="Username"#}
+{#                       class="form-input" />#}
+{#            </div>#}
+{##}
+{#            <div class="form-row">#}
+{#                <label for="textfield3">Password</label>#}
+{#                <input type="password"#}
+{#                       name="textfield3"#}
+{#                       id="textfield3"#}
+{#                       required#}
+{#                       placeholder="Password"#}
+{#                       class="form-input" />#}
+{#            </div>#}
+{##}
+{#            <input type="submit"#}
+{#                   name="button"#}
+{#                   id="button"#}
+{#                   value="login"#}
+{#                   class="login-btn" />#}
+{##}
+{#            <div class="forgot-link">#}
+{#                <a href="/forgotpassword">Forgot password?</a>#}
+{#            </div>#}
+{#        </form>#}
+{#    </div>#}
+{#</body>#}
+{#</html>#}
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8" />
+<title>Login Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #ffa77f;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Circles */
+.bg-circle-1 {
+  position: absolute;
+  width: 1100px;
+  height: 1100px;
+  background: #d6653c;
+  border-radius: 50%;
+  top: -450px;
+  right: -300px;
+}
+
+.bg-circle-2 {
+  position: absolute;
+  width: 1400px;
+  height: 1400px;
+  background: #f28b5b;
+  border-radius: 50%;
+  bottom: -700px;
+  left: -500px;
+}
+
+/* Header */
+header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 80px;
+  color: #fff;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.logo span {
+  font-weight: 300;
+}
+
+nav a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 14px;
+}
+
+/* Main */
+main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px;
+}
+
+/* Left Text */
+.left {
+  max-width: 520px;
+  color: #fff;
+}
+
+.left h1 {
+  font-size: 72px;
+  font-weight: 700;
+}
+
+.left h2 {
+  font-size: 26px;
+  font-weight: 300;
+  margin: 20px 0;
+}
+
+.left p {
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* Login Box */
+.login-box {
+  width: 360px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 25px;
+}
+
+.login-box h3 {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.input-group {
+  margin-bottom: 25px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: #f28b5b;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.forgot-link {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.forgot-link a {
+  color: #f28b5b;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  main {
+    flex-direction: column;
+    gap: 60px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-circle-1"></div>
+<div class="bg-circle-2"></div>
+
+<header>
+  <div class="logo">CAMPUS <span>FEE</span></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Features</a>
+    <a href="#">About</a>
+    <a href="#">Service</a>
+    <a href="#">Contact</a>
+    <a href="#">☰</a>
+  </nav>
+</header>
+
+<main>
+  <div class="left">
+    <h1>WELCOME ADMIN</h1>
+    <h2>Smart fees, safe campus commutes.</h2>
+    <p>
+      Oversees department and course management, handles both bus and college fee structures, manages student/parent records, and updates the digital notice board
+    </p>
+  </div>
+
+  <div class="login-box">
+    <h3>Sign In</h3>
+
+    <form id="form1" name="form1" method="post" action="/login_home">
+
+      <div class="input-group">
+        <input type="text"
+               name="textfield2"
+               id="textfield2"
+               required
+               placeholder="ENTER USERNAME" />
+      </div>
+
+      <div class="input-group">
+        <input type="password"
+               name="textfield3"
+               id="textfield3"
+               required
+               placeholder="ENTER PASSWORD" />
+      </div>
+
+      <input type="submit"
+             name="button"
+             id="button"
+             value="LOGIN"
+             class="login-btn" />
+
+      <div class="forgot-link">
+        <a href="/forgotpassword">Forgot password?</a>
+      </div>
+
+    </form>
+  </div>
+</main>
+
+</body>
+</html>

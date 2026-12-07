@@ -1,0 +1,144 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="">#}
+{#  <div align="center">#}
+{#    <table width="619" border="1">#}
+{#      <tr>#}
+{#        <th width="31" scope="col">Sno</th>#}
+{#        <th width="31" scope="col">Bus number</th>#}
+{#        <th width="75" scope="col">Capacity</th>#}
+{#        <th width="132" scope="col">Driver name</th>#}
+{#        <th width="160" scope="col">Contact number</th>#}
+{#        <th width="118" scope="col">Action</th>#}
+{#        <th width="118" scope="col">Add bus route</th>#}
+{#        <th width="118" scope="col">Add notification</th>#}
+{#      </tr>#}
+{#        {%  for i in data %}#}
+{#      <tr>#}
+{#        <td>{{ forloop.counter }}</td>#}
+{#        <td>{{ i.bus_number }}</td>#}
+{#        <td>{{ i.capacity }}</td>#}
+{#        <td>{{ i.driver_name }}</td>#}
+{#        <td>{{ i.contact_no }}</td>#}
+{#        <td><p align="center"><a href="/edit_bus/{{ i.id }}">EDIT</a></p>#}
+{#        <p align="center"><a href="/delete_bus/{{ i.id }}">DELETE</a></p></td>#}
+{#      <td><p align="center"><a href="/add_bus_route/{{ i.id }}">Add bus route</a></p></td>#}
+{#      <td><p><a href="/add_notification_college_bus_fee/{{ i.id }}">Add college bus fee notification</a></p></td>#}
+{#      </tr>#}
+{#        {% endfor   %}#}
+{#    </table>#}
+{#  </div>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Bus Details</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #061a3a, #020c1f);
+    color: #ffffff;
+}
+.table-container {
+    width: 90%;
+    margin: 50px auto;
+    background: #081b3d;
+    border-radius: 10px;
+    padding: 20px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th {
+    background: #0b2a5b;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+    border-bottom: 1px solid #1e3f75;
+}
+td {
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    border-bottom: 1px solid #142e5c;
+    color: #dbe7ff;
+}
+tr:hover {
+    background: #102f63;
+}
+a {
+    color: #4da3ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+a:hover {
+    text-decoration: underline;
+}
+.action-links p {
+    margin: 4px 0;
+}
+</style>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="">
+<div class="table-container">
+<table>
+    <tr>
+        <th>S No</th>
+        <th>Bus Number</th>
+        <th>Capacity</th>
+        <th>Driver Name</th>
+        <th>Contact Number</th>
+        <th>Action</th>
+        <th>Add Bus Route</th>
+        <th>Add Notification</th>
+    </tr>
+
+    {% for i in data %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.bus_number }}</td>
+        <td>{{ i.capacity }}</td>
+        <td>{{ i.driver_name }}</td>
+        <td>{{ i.contact_no }}</td>
+
+        <td class="action-links">
+            <p><a href="/edit_bus/{{ i.id }}">EDIT</a></p>
+            <p><a href="/delete_bus/{{ i.id }}">DELETE</a></p>
+        </td>
+
+        <td class="action-links">
+            <p><a href="/add_bus_route/{{ i.id }}">ADD BUS ROUTE</a></p>
+        </td>
+
+        <td class="action-links">
+            <p>
+                <a href="/add_notification_college_bus_fee/{{ i.id }}">
+                    ADD COLLEGE BUS FEE NOTIFICATION
+                </a>
+            </p>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+</form>
+</body>
+</html>

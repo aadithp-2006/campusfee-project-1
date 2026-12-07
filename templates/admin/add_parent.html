@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Add Parent</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #4e73df, #1cc88a);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .form-container {
+        background: #ffffff;
+        padding: 30px 35px;
+        width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #555;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: #4e73df;
+        outline: none;
+        box-shadow: 0 0 5px rgba(78,115,223,0.3);
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 10px;
+        background: #4e73df;
+        border: none;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+        background: #2e59d9;
+    }
+
+    @media (max-width: 500px) {
+        .form-container {
+            width: 90%;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Add Parent</h2>
+
+    <form method="post" action="/add_parent_post/{{ id }}">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="textfield" required />
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" name="textfield2" required />
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="textfield3" required />
+        </div>
+
+        <div class="form-group">
+            <label>Place</label>
+            <input type="text" name="textfield4" required />
+        </div>
+
+        <div class="form-group">
+            <label>Post</label>
+            <input type="text" name="textfield5" required />
+        </div>
+
+        <div class="form-group">
+            <label>Pin</label>
+            <input type="text" name="textfield6" required />
+        </div>
+
+     <button type="submit" class="btn-submit">Add Parent</button>
+
+    </form>
+</div>
+
+</body>
+</html>

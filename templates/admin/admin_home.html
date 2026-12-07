@@ -1,0 +1,1523 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<div align="center"><strong>#}
+{#  <H1>ADMIN HOME</H1>#}
+{#  <H1>&nbsp;</H1>#}
+{#  <H1 align="left"><a href="add_department">ADD DEPARTMENT</a></H1>#}
+{#  <H1 align="left"><a href="view_department">VIEW DEPARTMENT</a></H1>#}
+{##}
+{#  <H1 align="left"><a href="view_course">VIEW COURSE</a></H1>#}
+{##}
+{#  <H1 align="left"><a href="view_course_fee">VIEW COURSE FEE</a> </H1>#}
+{#  <H1></H1>#}
+{#  <H1 align="left"><a href="add_bus">ADD BUS</a></H1>#}
+{#  <H1 align="left"><a href="view_bus">VIEW BUS</a> </H1>#}
+{#  <H1 align="left"><a href="view_bus_route">VIEW BUS ROUTE</a></H1>#}
+{#    <H1 align="left"><a href="add_student">ADD STUDENT</a></H1>#}
+{#  <H1 align="left"><a href="view_student">VIEW STUDENT</a> </H1>#}
+{#  <H1  align="left"><a href="view_parent">VIEW PARENT</a> </H1>#}
+{#  <H1 align="left"><a href="view_notification_college_fee_admin">VIEW NOTIFICATION COLLEGE FEE</a></H1>#}
+{#  <H1 align="left"><a href="view_notification_college_bus_fee_admin">VIEW NOTIFICATION COLLEGE BUS FEE</a></H1>#}
+{#  <H1 align="left"><a href="view_bus_payment">VIEW BUS PAYMENT</a></H1>#}
+{#  <H1 align="left"><a href="view_college_payment">VIEW COLLEGE PAYMENT</a></H1>#}
+{#  <H1 align="left"><a href="view_pending_course_fee">VIEW PENDING COURSE FEE</a></H1>#}
+{#  <H1 align="left"><a href="view_pending_bus_fee">VIEW PENDING BUS FEE</a></H1>#}
+{#  <H1 align="left"><a href="view_complaint">VIEW COMPLAINT</a></H1>#}
+{#    <H1 align="left"><a href="add_digital_notice_board">ADD DIGITAL NOTICE BOARD</a></H1>#}
+{#    <H1 align="left"><a href="view_digital_notice_board">VIEW DIGITAL NOTICE BOARD</a></H1>#}
+{#    <H1 align="left"><a href="change_password_admin">CHANGE PASSWORD</a></H1>#}
+{#</strong></div>#}
+{#</body>#}
+{#</html>#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#<meta charset="UTF-8">#}
+{#<meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#<title>Admin Dashboard</title>#}
+{##}
+{#<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">#}
+{##}
+{#<style>#}
+{#/* ================= ROOT VARIABLES ================= */#}
+{#:root {#}
+{#    --bg-dark: #120c21;#}
+{#    --sidebar-bg: #1d1533;#}
+{##}
+{#    /* Accent Gradient */#}
+{#    --accent-gradient: linear-gradient(135deg, #a855f7 0%, #6e2cf2 100%);#}
+{##}
+{#    /* Background Glow */#}
+{#    --bg-glow: radial-gradient(circle at top right, #2d1b4d, #120c21);#}
+{##}
+{#    --text-main: #ffffff;#}
+{#    --text-dim: #b3b3b3;#}
+{##}
+{#    --glass-bg: rgba(255, 255, 255, 0.06);#}
+{#    --glass-border: rgba(255, 255, 255, 0.08);#}
+{#}#}
+{##}
+{#/* ================= BODY ================= */#}
+{#body {#}
+{#    margin: 0;#}
+{#    font-family: 'Poppins', sans-serif;#}
+{#    background: #120c21;#}
+{#    display: flex;#}
+{#    justify-content: center;#}
+{#    align-items: center;#}
+{#    height: 100vh;#}
+{#    overflow: hidden;#}
+{#}#}
+{##}
+{#/* ================= DASHBOARD WRAPPER ================= */#}
+{#.dashboard-wrapper {#}
+{#    display: flex;#}
+{#    width: 98%;#}
+{#    height: 95vh;#}
+{#    background: var(--bg-dark);#}
+{#    border-radius: 20px;#}
+{#    padding: 10px;#}
+{#    box-sizing: border-box;#}
+{#}#}
+{##}
+{#/* ================= SIDEBAR ================= */#}
+{#.sidebar {#}
+{#    width: 260px;#}
+{#    padding: 20px;#}
+{#    display: flex;#}
+{#    flex-direction: column;#}
+{#    gap: 20px;#}
+{#}#}
+{##}
+{#.profile-section {#}
+{#    text-align: center;#}
+{#    margin-bottom: 30px;#}
+{#}#}
+{##}
+{#.profile-img {#}
+{#    width: 80px;#}
+{#    height: 80px;#}
+{#    background: var(--accent-gradient);#}
+{#    border-radius: 20px;#}
+{#    margin: 0 auto 10px;#}
+{#}#}
+{##}
+{#.sidebar h2 {#}
+{#    font-size: 18px;#}
+{#    margin: 0;#}
+{#    color: var(--text-main);#}
+{#}#}
+{##}
+{#.sidebar p {#}
+{#    font-size: 12px;#}
+{#    color: var(--text-dim);#}
+{#}#}
+{##}
+{#.menu-group {#}
+{#    margin-bottom: 20px;#}
+{#}#}
+{##}
+{#.menu-title {#}
+{#    font-size: 11px;#}
+{#    text-transform: uppercase;#}
+{#    color: var(--text-dim);#}
+{#    letter-spacing: 1px;#}
+{#    margin-bottom: 10px;#}
+{#}#}
+{##}
+{#.sidebar a {#}
+{#    text-decoration: none;#}
+{#    color: var(--text-dim);#}
+{#    font-size: 14px;#}
+{#    display: block;#}
+{#    padding: 10px 15px;#}
+{#    border-radius: 10px;#}
+{#    transition: all 0.3s ease;#}
+{#}#}
+{##}
+{#.sidebar a:hover {#}
+{#    background: var(--glass-bg);#}
+{#    color: white;#}
+{#}#}
+{##}
+{#/* ================= MAIN CONTENT ================= */#}
+{#.main-content {#}
+{#    flex: 1;#}
+{#    padding: 40px;#}
+{#    overflow-y: auto;#}
+{#    background: var(--bg-glow);#}
+{#    color: var(--text-main);#}
+{#    border-radius: 40px;#}
+{#}#}
+{##}
+{#/* ================= HEADER ================= */#}
+{#.header {#}
+{#    display: flex;#}
+{#    justify-content: space-between;#}
+{#    align-items: center;#}
+{#    margin-bottom: 40px;#}
+{#}#}
+{##}
+{#.header h1 {#}
+{#    margin: 0;#}
+{#    font-weight: 600;#}
+{#}#}
+{##}
+{#.search-bar {#}
+{#    background: rgba(255, 255, 255, 0.1);#}
+{#    border: none;#}
+{#    padding: 10px 20px;#}
+{#    border-radius: 20px;#}
+{#    color: white;#}
+{#    width: 300px;#}
+{#    outline: none;#}
+{#}#}
+{##}
+{#/* ================= GRID ================= */#}
+{#.grid-container {#}
+{#    display: grid;#}
+{#    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));#}
+{#    gap: 20px;#}
+{#}#}
+{##}
+{#/* ================= CARDS ================= */#}
+{#.card {#}
+{#    background: var(--glass-bg);#}
+{#    padding: 20px;#}
+{#    border-radius: 20px;#}
+{#    text-align: center;#}
+{#    border: 1px solid var(--glass-border);#}
+{#    text-decoration: none;#}
+{#    color: var(--text-main);#}
+{#    transition: transform 0.3s ease, background 0.3s ease;#}
+{#    backdrop-filter: blur(10px);#}
+{#}#}
+{##}
+{#.card span {#}
+{#    font-size: 14px;#}
+{#    font-weight: 500;#}
+{#}#}
+{##}
+{#.card:hover {#}
+{#    transform: translateY(-6px);#}
+{#    background: var(--accent-gradient);#}
+{#    color: white;#}
+{#}#}
+{##}
+{#/* ================= SCROLLBAR ================= */#}
+{#.main-content::-webkit-scrollbar {#}
+{#    width: 8px;#}
+{#}#}
+{##}
+{#.main-content::-webkit-scrollbar-thumb {#}
+{#    background: rgba(255, 255, 255, 0.2);#}
+{#    border-radius: 10px;#}
+{#}#}
+{#</style>#}
+{#</head>#}
+{##}
+{#<body>#}
+{##}
+{#<div class="dashboard-wrapper">#}
+{##}
+{#    <!-- SIDEBAR -->#}
+{#    <div class="sidebar">#}
+{#        <div class="profile-section">#}
+{#            <div class="profile-img"></div>#}
+{#            <h2>Admin Panel</h2>#}
+{#            <p>System Management</p>#}
+{#        </div>#}
+{##}
+{#        <div class="menu-group">#}
+{#            <div class="menu-title">Main Menu</div>#}
+{#            <a href="add_department">Add Department</a>#}
+{#            <a href="add_bus">Add Bus</a>#}
+{#            <a href="add_student">Add Student</a>#}
+{#            <a href="add_digital_notice_board">Add Notice Board</a>#}
+{#        </div>#}
+{##}
+{#        <div class="menu-group">#}
+{#            <div class="menu-title">Account</div>#}
+{#            <a href="change_password_admin">Change Password</a>#}
+{#            <a href="#">Logout</a>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <!-- MAIN CONTENT -->#}
+{#    <div class="main-content">#}
+{#        <div class="header">#}
+{#            <h1>Admin Home</h1>#}
+{#            <input type="text" class="search-bar" placeholder="Search records...">#}
+{#        </div>#}
+{##}
+{#        <div class="grid-container">#}
+{#            <a href="view_department" class="card"><span>View Department</span></a>#}
+{#            <a href="view_course" class="card"><span>View Course</span></a>#}
+{#            <a href="view_course_fee" class="card"><span>Course Fees</span></a>#}
+{#            <a href="view_bus" class="card"><span>View Bus</span></a>#}
+{#            <a href="view_bus_route" class="card"><span>Bus Routes</span></a>#}
+{#            <a href="view_student" class="card"><span>Student List</span></a>#}
+{#            <a href="view_parent" class="card"><span>Parent List</span></a>#}
+{#            <a href="view_complaint" class="card"><span>Complaints</span></a>#}
+{#            <a href="view_bus_payment" class="card"><span>Bus Payments</span></a>#}
+{#            <a href="view_college_payment" class="card"><span>College Payments</span></a>#}
+{#            <a href="view_pending_course_fee" class="card"><span>Pending Course Fees</span></a>#}
+{#            <a href="view_pending_bus_fee" class="card"><span>Pending Bus Fees</span></a>#}
+{#            <a href="view_notification_college_fee_admin" class="card"><span>Fee Notifications</span></a>#}
+{#            <a href="view_notification_college_bus_fee_admin" class="card"><span>Bus Fee Notifications</span></a>#}
+{#            <a href="view_digital_notice_board" class="card"><span>Notice Board</span></a>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#</div>#}
+{##}
+{#</body>#}
+{#</html>#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#<meta charset="UTF-8">#}
+{#<meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#<title>Admin Dashboard</title>#}
+{##}
+{#<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">#}
+{##}
+{#<style>#}
+{#:root {#}
+{#    --bg-dark: #120c21;#}
+{#    --sidebar-bg: #1d1533;#}
+{#    --bg-glow: radial-gradient(circle at top right, #2d1b4d, #120c21);#}
+{#    --text-main: #ffffff;#}
+{#    --text-dim: #b3b3b3;#}
+{#    --glass-bg: rgba(255,255,255,0.06);#}
+{#    --glass-border: rgba(255,255,255,0.08);#}
+{#    --accent: #a855f7;#}
+{#}#}
+{##}
+{#/* LIGHT MODE */#}
+{#body.light {#}
+{#    --bg-dark: #f4f6fb;#}
+{#    --sidebar-bg: #ffffff;#}
+{#    --bg-glow: linear-gradient(135deg, #ffffff, #eef1f7);#}
+{#    --text-main: #1e1e1e;#}
+{#    --text-dim: #666;#}
+{#    --glass-bg: rgba(0,0,0,0.04);#}
+{#    --glass-border: rgba(0,0,0,0.08);#}
+{#}#}
+{##}
+{#body {#}
+{#    margin: 0;#}
+{#    font-family: 'Poppins', sans-serif;#}
+{#    background: var(--bg-dark);#}
+{#    height: 100vh;#}
+{#    display: flex;#}
+{#    justify-content: center;#}
+{#    align-items: center;#}
+{#}#}
+{##}
+{#.dashboard-wrapper {#}
+{#    width: 98%;#}
+{#    height: 95vh;#}
+{#    display: flex;#}
+{#    padding: 10px;#}
+{#}#}
+{##}
+{#/* ================= SIDEBAR ================= */#}
+{#.sidebar {#}
+{#    width: 260px;#}
+{#    padding: 20px;#}
+{#    background: var(--sidebar-bg);#}
+{#    border-radius: 20px;#}
+{#    color: var(--text-main);#}
+{#}#}
+{##}
+{#.profile-section {#}
+{#    text-align: center;#}
+{#    margin-bottom: 25px;#}
+{#}#}
+{##}
+{#.profile-img {#}
+{#    width: 80px;#}
+{#    height: 80px;#}
+{#    background: var(--accent);#}
+{#    border-radius: 20px;#}
+{#    margin: 0 auto 10px;#}
+{#}#}
+{##}
+{#.sidebar p {#}
+{#    font-size: 12px;#}
+{#    color: var(--text-dim);#}
+{#}#}
+{##}
+{#.menu-title {#}
+{#    font-size: 11px;#}
+{#    text-transform: uppercase;#}
+{#    color: var(--text-dim);#}
+{#    letter-spacing: 1px;#}
+{#    margin: 20px 0 10px;#}
+{#}#}
+{##}
+{#/* 🔲 MENU BOX (USED FOR BOTH MAIN & ACCOUNT) */#}
+{#.menu-box {#}
+{#    background: var(--glass-bg);#}
+{#    border: 1px solid var(--glass-border);#}
+{#    border-radius: 16px;#}
+{#    padding: 12px;#}
+{#}#}
+{##}
+{#.sidebar a {#}
+{#    display: block;#}
+{#    text-decoration: none;#}
+{#    color: var(--text-dim);#}
+{#    padding: 10px 12px;#}
+{#    border-radius: 10px;#}
+{#    font-size: 14px;#}
+{#    transition: 0.3s;#}
+{#}#}
+{##}
+{#.sidebar a:hover {#}
+{#    background: rgba(255,255,255,0.15);#}
+{#    color: var(--text-main);#}
+{#}#}
+{##}
+{#/* ================= MAIN ================= */#}
+{#.main-content {#}
+{#    flex: 1;#}
+{#    margin-left: 10px;#}
+{#    background: var(--bg-glow);#}
+{#    border-radius: 40px;#}
+{#    padding: 40px;#}
+{#    overflow-y: auto;#}
+{#    color: var(--text-main);#}
+{#}#}
+{##}
+{#/* HEADER */#}
+{#.header {#}
+{#    display: flex;#}
+{#    justify-content: space-between;#}
+{#    align-items: center;#}
+{#}#}
+{##}
+{#.header-right {#}
+{#    display: flex;#}
+{#    gap: 15px;#}
+{#    align-items: center;#}
+{#}#}
+{##}
+{#.search-bar {#}
+{#    padding: 10px 18px;#}
+{#    border-radius: 20px;#}
+{#    border: none;#}
+{#    background: var(--glass-bg);#}
+{#    color: var(--text-main);#}
+{#    outline: none;#}
+{#}#}
+{##}
+{#/* THEME TOGGLE */#}
+{#.theme-toggle {#}
+{#    width: 46px;#}
+{#    height: 24px;#}
+{#}#}
+{#.theme-toggle input { display: none; }#}
+{#.theme-toggle label {#}
+{#    display: block;#}
+{#    height: 100%;#}
+{#    background: #555;#}
+{#    border-radius: 30px;#}
+{#    cursor: pointer;#}
+{#    position: relative;#}
+{#}#}
+{#.theme-toggle label::after {#}
+{#    content: "🌙";#}
+{#    width: 20px;#}
+{#    height: 20px;#}
+{#    background: white;#}
+{#    border-radius: 50%;#}
+{#    position: absolute;#}
+{#    top: 2px;#}
+{#    left: 2px;#}
+{#    display: flex;#}
+{#    align-items: center;#}
+{#    justify-content: center;#}
+{#    transition: 0.3s;#}
+{#}#}
+{#.theme-toggle input:checked + label {#}
+{#    background: var(--accent);#}
+{#}#}
+{#.theme-toggle input:checked + label::after {#}
+{#    transform: translateX(22px);#}
+{#    content: "☀️";#}
+{#}#}
+{##}
+{#/* QUOTE */#}
+{#.quote {#}
+{#    margin: 25px 0 35px;#}
+{#    font-style: italic;#}
+{#    color: var(--text-dim);#}
+{#}#}
+{##}
+{#/* GRID */#}
+{#.grid {#}
+{#    display: grid;#}
+{#    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));#}
+{#    gap: 30px;#}
+{#}#}
+{##}
+{#/* CARD */#}
+{#.card {#}
+{#    background: var(--glass-bg);#}
+{#    border: 1px solid var(--glass-border);#}
+{#    border-radius: 24px;#}
+{#    padding: 25px;#}
+{#    text-decoration: none;#}
+{#    color: var(--text-main);#}
+{#    display: flex;#}
+{#    align-items: center;#}
+{#    gap: 18px;#}
+{#    transition: 0.4s;#}
+{#}#}
+{#.card:hover {#}
+{#    transform: translateY(-8px);#}
+{#    background: var(--accent);#}
+{#    color: white;#}
+{#}#}
+{##}
+{#/* IMAGE THUMB */#}
+{#.thumb {#}
+{#    width: 52px;#}
+{#    height: 52px;#}
+{#    border-radius: 12px;#}
+{#    background-size: cover;#}
+{#    background-position: center;#}
+{#}#}
+{##}
+{#/* SCROLLBAR */#}
+{#.main-content::-webkit-scrollbar {#}
+{#    width: 8px;#}
+{#}#}
+{#.main-content::-webkit-scrollbar-thumb {#}
+{#    background: rgba(255,255,255,0.2);#}
+{#    border-radius: 10px;#}
+{#}#}
+{#</style>#}
+{#</head>#}
+{##}
+{#<body>#}
+{##}
+{#<div class="dashboard-wrapper">#}
+{##}
+{#<!-- SIDEBAR -->#}
+{#<div class="sidebar">#}
+{#    <div class="profile-section">#}
+{#        <div class="profile-img"></div>#}
+{#        <h2>Admin Panel</h2>#}
+{#        <p>System Management</p>#}
+{#    </div>#}
+{##}
+{#    <!-- MAIN MENU BOX -->#}
+{#    <div class="menu-title">Main Menu</div>#}
+{#    <div class="menu-box">#}
+{#        <a href="add_department">Add Department</a>#}
+{#        <a href="add_bus">Add Bus</a>#}
+{#        <a href="add_student">Add Student</a>#}
+{#        <a href="add_digital_notice_board">Add Notice Board</a>#}
+{#    </div>#}
+{##}
+{#    <!-- ACCOUNT MENU BOX -->#}
+{#    <div class="menu-title">Account</div>#}
+{#    <div class="menu-box">#}
+{#        <a href="change_password_admin">Change Password</a>#}
+{#        <a href="#">Logout</a>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#<!-- MAIN CONTENT -->#}
+{#<div class="main-content">#}
+{#    <div class="header">#}
+{#        <h1>Admin Home</h1>#}
+{#        <div class="header-right">#}
+{#            <input class="search-bar" placeholder="Search records...">#}
+{#            <div class="theme-toggle">#}
+{#                <input type="checkbox" id="theme">#}
+{#                <label for="theme"></label>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <div class="quote">#}
+{#        “Great systems are built with clarity, control, and consistency.”#}
+{#    </div>#}
+{##}
+{#    <!-- 15 CARDS -->#}
+{#    <div class="grid">#}
+{#        <a href="view_department" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/department.png')"></div>View Department</a>#}
+{#        <a href="view_course" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/books.png')"></div>View Course</a>#}
+{#        <a href="view_course_fee" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/money.png')"></div>Course Fees</a>#}
+{#        <a href="view_bus" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/bus.png')"></div>View Bus</a>#}
+{#        <a href="view_bus_route" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/route.png')"></div>Bus Routes</a>#}
+{#        <a href="view_student" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/student-male.png')"></div>Students</a>#}
+{#        <a href="view_parent" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/family.png')"></div>Parents</a>#}
+{#        <a href="view_complaint" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/error.png')"></div>Complaints</a>#}
+{#        <a href="view_bus_payment" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/credit-card.png')"></div>Bus Payments</a>#}
+{#        <a href="view_college_payment" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/bank.png')"></div>College Payments</a>#}
+{#        <a href="view_pending_course_fee" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/hourglass.png')"></div>Pending Course Fees</a>#}
+{#        <a href="view_pending_bus_fee" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/time.png')"></div>Pending Bus Fees</a>#}
+{#        <a href="view_notification_college_fee_admin" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/appointment-reminders.png')"></div>Fee Notifications</a>#}
+{#        <a href="view_notification_college_bus_fee_admin" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/notification.png')"></div>Bus Fee Notifications</a>#}
+{#        <a href="view_digital_notice_board" class="card"><div class="thumb" style="background-image:url('https://img.icons8.com/color/96/noticeboard.png')"></div>Notice Board</a>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#</div>#}
+{##}
+{#<script>#}
+{#const toggle = document.getElementById("theme");#}
+{#if (localStorage.getItem("theme") === "light") {#}
+{#    document.body.classList.add("light");#}
+{#    toggle.checked = true;#}
+{#}#}
+{#toggle.addEventListener("change", () => {#}
+{#    document.body.classList.toggle("light");#}
+{#    localStorage.setItem(#}
+{#        "theme",#}
+{#        document.body.classList.contains("light") ? "light" : "dark"#}
+{#    );#}
+{#});#}
+{#</script>#}
+{##}
+{#</body>#}
+{#</html>#}
+{##}
+{#<!doctype html>#}
+{#<html lang="en" class="h-full">#}
+{# <head>#}
+{#  <meta charset="UTF-8">#}
+{#  <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#  <title>Admin Dashboard</title>#}
+{#  <script src="https://cdn.tailwindcss.com"></script>#}
+{#  <script src="/_sdk/element_sdk.js"></script>#}
+{#  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">#}
+{#  <style>#}
+{#        /* THEME VARIABLES */#}
+{#        :root {#}
+{#            --bg-color: #120c21;#}
+{#            --bg-glow: radial-gradient(circle at top right, #2d1b4d, #120c21);#}
+{#            --surface-color: rgba(255, 255, 255, 0.06); /* Glassmorphism */#}
+{#            --text-color: #f1f5f9;#}
+{#            --text-dim: rgba(241, 245, 249, 0.6);#}
+{#            --accent: #a855f7;#}
+{#            --card-border: rgba(255, 255, 255, 0.08);#}
+{#            --input-bg: rgba(255, 255, 255, 0.05);#}
+{#        }#}
+{##}
+{#        body.light {#}
+{#            --bg-color: #ffffff;#}
+{#            --bg-glow: linear-gradient(135deg, #ffffff, #eef1f7);#}
+{#            --surface-color: #ffffff;#}
+{#            --text-color: #0f172a;#}
+{#            --text-dim: #64748b;#}
+{#            --accent: #a855f7;#}
+{#            --card-border: rgba(0, 0, 0, 0.08);#}
+{#            --input-bg: rgba(0, 0, 0, 0.05);#}
+{#        }#}
+{##}
+{#        /* SMOOTH TRANSITION CORE */#}
+{#        *, *::before, *::after {#}
+{#            transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),#}
+{#                        background 0.4s cubic-bezier(0.4, 0, 0.2, 1),#}
+{#                        color 0.4s cubic-bezier(0.4, 0, 0.2, 1),#}
+{#                        border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),#}
+{#                        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;#}
+{#        }#}
+{##}
+{#        .sidebar-panel {#}
+{#    border-radius: 18px;#}
+{#    background: var(--surface-color);#}
+{#    border: 1px solid var(--card-border);#}
+{#    backdrop-filter: blur(10px);#}
+{#    padding: 14px;#}
+{#}#}
+{##}
+{##}
+{#        body {#}
+{#            box-sizing: border-box;#}
+{#            background: var(--bg-glow) !important;#}
+{#            background-attachment: fixed !important;#}
+{#            color: var(--text-color) !important;#}
+{#            margin: 0;#}
+{#            font-family: 'Space Grotesk', sans-serif;#}
+{#        }#}
+{##}
+{#        * { font-family: 'Space Grotesk', sans-serif; }#}
+{##}
+{#        /* SIDEBAR STYLES - Glassmorphism */#}
+{#        .sidebar-squircle {#}
+{#            border-radius: 24px;#}
+{#            background: var(--surface-color) !important;#}
+{#            backdrop-filter: blur(12px);#}
+{#            border: 1px solid var(--card-border);#}
+{#        }#}
+{##}
+{#        .sidebar-link {#}
+{#            position: relative;#}
+{#            color: var(--text-color) !important;#}
+{#        }#}
+{##}
+{#        .sidebar-link:hover { transform: translateX(4px); color: var(--accent) !important; }#}
+{#        .sidebar-link::before {#}
+{#            content: '';#}
+{#            position: absolute;#}
+{#            left: -10px; top: 0; bottom: 0;#}
+{#            width: 3px;#}
+{#            background: transparent;#}
+{#        }#}
+{#        .sidebar-link:hover::before { background: var(--accent); }#}
+{##}
+{#        /* CARD STYLES - Glassmorphism */#}
+{#        .grid-card {#}
+{#            border-radius: 24px;#}
+{#            position: relative;#}
+{#            overflow: hidden;#}
+{#            background: var(--surface-color) !important;#}
+{#            backdrop-filter: blur(8px);#}
+{#            color: var(--text-color) !important;#}
+{#            border: 1px solid var(--card-border);#}
+{#        }#}
+{##}
+{#        .grid-card:hover {#}
+{#            transform: translateY(-4px);#}
+{#            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);#}
+{#            border-color: var(--accent);#}
+{#        }#}
+{##}
+{#        /* SEARCH BAR STYLES */#}
+{#        .search-container input {#}
+{#            background-color: var(--input-bg);#}
+{#            border: 1px solid var(--card-border);#}
+{#            color: var(--text-color);#}
+{#            border-radius: 12px;#}
+{#            outline: none;#}
+{#            backdrop-filter: blur(4px);#}
+{#        }#}
+{#        .search-container input:focus {#}
+{#            border-color: var(--accent);#}
+{#            box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);#}
+{#        }#}
+{##}
+{#        /* THEME TOGGLE SWITCH */#}
+{#        .theme-toggle {#}
+{#            width: 46px;#}
+{#            height: 24px;#}
+{#            position: relative;#}
+{#            flex-shrink: 0;#}
+{#        }#}
+{#        .theme-toggle input { display: none; }#}
+{#        .theme-toggle label {#}
+{#            display: block;#}
+{#            height: 100%;#}
+{#            background: #475569;#}
+{#            border-radius: 30px;#}
+{#            cursor: pointer;#}
+{#            position: relative;#}
+{#        }#}
+{#        .theme-toggle label::after {#}
+{#            content: "🌙";#}
+{#            width: 20px;#}
+{#            height: 20px;#}
+{#            background: white;#}
+{#            border-radius: 50%;#}
+{#            position: absolute;#}
+{#            top: 2px;#}
+{#            left: 2px;#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            justify-content: center;#}
+{#            font-size: 10px;#}
+{#            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;#}
+{#        }#}
+{#        .theme-toggle input:checked + label { background: var(--accent); }#}
+{#        .theme-toggle input:checked + label::after {#}
+{#            transform: translateX(22px);#}
+{#            content: "☀️";#}
+{#        }#}
+{##}
+{#        /* ANIMATIONS */#}
+{#        @keyframes fadeInUp {#}
+{#            from { opacity: 0; transform: translateY(20px); }#}
+{#            to { opacity: 1; transform: translateY(0); }#}
+{#        }#}
+{#        .animate-card { animation: fadeInUp 0.5s ease forwards; opacity: 0; }#}
+{##}
+{#        /* UTILITY */#}
+{#        .text-dim { color: var(--text-dim) !important; }#}
+{#        #logo-svg { color: var(--accent); }#}
+{#    </style>#}
+{#  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>#}
+{# </head>#}
+{# <body class="h-full overflow-auto" id="app-body">#}
+{#  <div class="flex h-full w-full" id="app-container">#}
+{#   <aside class="w-72 flex-shrink-0 p-4 flex flex-col" id="sidebar">#}
+{#    <div class="sidebar-squircle p-6 flex-1 flex flex-col" id="sidebar-inner">#}
+{#     <div class="mb-8">#}
+{#      <div class="flex items-center gap-3">#}
+{#        <svg class="w-10 h-10" viewbox="0 0 40 40" fill="none" id="logo-svg">#}
+{#         <rect width="40" height="40" rx="12" fill="currentColor" fill-opacity="0.2" />#}
+{#         <path d="M12 20L18 26L28 14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />#}
+{#        </svg>#}
+{#        <span class="text-xl font-bold" id="sidebar-title">ADMIN</span>#}
+{#      </div>#}
+{#      <p class="text-sm text-dim mt-4" id="welcome-text">Welcome back, Administrator</p>#}
+{#     </div>#}
+{#     <nav>#}
+{#  <h3 class="text-xs font-semibold uppercase tracking-wider mb-4 opacity-40">Quick Menu</h3>#}
+{##}
+{#  <div class="sidebar-panel">#}
+{#    <ul class="space-y-1">#}
+{#      <li><a href="#departments" class="sidebar-link block py-2 px-3 text-sm font-medium">📁 Departments</a></li>#}
+{#      <li><a href="#courses" class="sidebar-link block py-2 px-3 text-sm font-medium">📚 Courses</a></li>#}
+{#      <li><a href="#students" class="sidebar-link block py-2 px-3 text-sm font-medium">👨‍🎓 Students</a></li>#}
+{#      <li><a href="#transport" class="sidebar-link block py-2 px-3 text-sm font-medium">🚌 Transport</a></li>#}
+{#      <li><a href="#payments" class="sidebar-link block py-2 px-3 text-sm font-medium">💳 Payments</a></li>#}
+{#      <li><a href="#notices" class="sidebar-link block py-2 px-3 text-sm font-medium">📋 Notices</a></li>#}
+{#    </ul>#}
+{#  </div>#}
+{#</nav>#}
+{##}
+{#     <div class="mt-auto pt-8"><a href="#settings" class="sidebar-link block py-2 px-3 text-sm font-medium">⚙️ Change Password</a></div>#}
+{#    </div>#}
+{#   </aside>#}
+{##}
+{#   <main class="flex-1 p-6 overflow-auto" id="main-content">#}
+{#    <header class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">#}
+{#     <div>#}
+{#        <h1 class="text-3xl font-bold mb-1" id="main-title">Admin Dashboard</h1>#}
+{#        <p class="text-dim" id="subtitle">Manage your institution efficiently</p>#}
+{#     </div>#}
+{##}
+{#     <div class="flex items-center gap-4 search-container">#}
+{#        <div class="relative">#}
+{#            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none opacity-50">#}
+{#                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>#}
+{#            </span>#}
+{#            <input type="text" id="dashboard-search" placeholder="Search modules..." class="py-2 pl-10 pr-4 w-64 text-sm transition-all">#}
+{#        </div>#}
+{#        <div class="theme-toggle">#}
+{#            <input type="checkbox" id="theme-checkbox">#}
+{#            <label for="theme-checkbox"></label>#}
+{#        </div>#}
+{#     </div>#}
+{#    </header>#}
+{##}
+{#    <div class="space-y-8" id="dashboard-sections">#}
+{#     <section id="departments" class="dashboard-section">#}
+{#      <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">📁 Department Management</h2>#}
+{#      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">#}
+{#       <a href="add_department" class="grid-card animate-card p-5 block" style="animation-delay: 0.1s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">➕</span><div><h3 class="font-semibold">Add Department</h3><p class="text-sm text-dim">Create new department</p></div></div>#}
+{#       </a>#}
+{#       <a href="view_department" class="grid-card animate-card p-5 block" style="animation-delay: 0.15s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">👁️</span><div><h3 class="font-semibold">View Departments</h3><p class="text-sm text-dim">Browse all records</p></div></div>#}
+{#       </a>#}
+{#      </div>#}
+{#     </section>#}
+{##}
+{#     <section id="courses" class="dashboard-section">#}
+{#      <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">📚 Course Management</h2>#}
+{#      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">#}
+{#       <a href="view_course" class="grid-card animate-card p-5 block" style="animation-delay: 0.2s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">📖</span><div><h3 class="font-semibold">View Courses</h3><p class="text-sm text-dim">Browse academic courses</p></div></div>#}
+{#       </a>#}
+{#       <a href="view_course_fee" class="grid-card animate-card p-5 block" style="animation-delay: 0.25s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">💰</span><div><h3 class="font-semibold">Course Fees</h3><p class="text-sm text-dim">View fee structure</p></div></div>#}
+{#       </a>#}
+{#      </div>#}
+{#     </section>#}
+{##}
+{#     <section id="transport" class="dashboard-section">#}
+{#      <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">🚌 Transport Management</h2>#}
+{#      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">#}
+{#       <a href="add_bus" class="grid-card animate-card p-5 block" style="animation-delay: 0.3s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">➕</span><div><h3 class="font-semibold">Add Bus</h3><p class="text-sm text-dim">Register new vehicle</p></div></div>#}
+{#       </a>#}
+{#       <a href="view_bus" class="grid-card animate-card p-5 block" style="animation-delay: 0.35s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">🚍</span><div><h3 class="font-semibold">View Buses</h3><p class="text-sm text-dim">Manage transport fleet</p></div></div>#}
+{#       </a>#}
+{#       <a href="view_bus_route" class="grid-card animate-card p-5 block" style="animation-delay: 0.4s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">🗺️</span><div><h3 class="font-semibold">Bus Routes</h3><p class="text-sm text-dim">Route and stop details</p></div></div>#}
+{#       </a>#}
+{#      </div>#}
+{#     </section>#}
+{##}
+{#     <section id="students" class="dashboard-section">#}
+{#      <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">👨‍🎓 Student Management</h2>#}
+{#      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">#}
+{#       <a href="add_student" class="grid-card animate-card p-5 block" style="animation-delay: 0.45s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">➕</span><div><h3 class="font-semibold">Add Student</h3><p class="text-sm text-dim">Enrol new student</p></div></div>#}
+{#       </a>#}
+{#       <a href="view_student" class="grid-card animate-card p-5 block" style="animation-delay: 0.5s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">👥</span><div><h3 class="font-semibold">View Students</h3><p class="text-sm text-dim">Manage student records</p></div></div>#}
+{#       </a>#}
+{#       <a href="view_parent" class="grid-card animate-card p-5 block" style="animation-delay: 0.55s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">👨‍👩‍👧</span><div><h3 class="font-semibold">View Parents</h3><p class="text-sm text-dim">Guardian info and contacts</p></div></div>#}
+{#       </a>#}
+{#      </div>#}
+{#     </section>#}
+{##}
+{#     <section id="payments" class="dashboard-section">#}
+{#      <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">💳 Payment &amp; Fees</h2>#}
+{#      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">#}
+{#       <a href="view_notification_college_fee_admin" class="grid-card animate-card p-5 block" style="animation-delay: 0.6s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">🔔</span><div><h3 class="font-semibold">Fee Notifications</h3><p class="text-sm text-dim">Institutional fee alerts</p></div></div>#}
+{#       </a>#}
+{#       <a href="view_bus_payment" class="grid-card animate-card p-5 block" style="animation-delay: 0.7s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">💵</span><div><h3 class="font-semibold">Bus Payments</h3><p class="text-sm text-dim">Transport transaction history</p></div></div>#}
+{#       </a>#}
+{#       <a href="view_college_payment" class="grid-card animate-card p-5 block" style="animation-delay: 0.75s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">🏦</span><div><h3 class="font-semibold">College Payments</h3><p class="text-sm text-dim">Tuition transaction history</p></div></div>#}
+{#       </a>#}
+{#      </div>#}
+{#     </section>#}
+{##}
+{#     <section id="notices" class="dashboard-section">#}
+{#      <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">📋 Notices &amp; Complaints</h2>#}
+{#      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">#}
+{#       <a href="view_complaint" class="grid-card animate-card p-5 block" style="animation-delay: 0.9s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">📝</span><div><h3 class="font-semibold">View Complaints</h3><p class="text-sm text-dim">Manage student feedback</p></div></div>#}
+{#       </a>#}
+{#       <a href="add_digital_notice_board" class="grid-card animate-card p-5 block" style="animation-delay: 0.95s">#}
+{#        <div class="flex items-center gap-4"><span class="text-3xl">➕</span><div><h3 class="font-semibold">Add Notice</h3><p class="text-sm text-dim">Post digital announcement</p></div></div>#}
+{#       </a>#}
+{#      </div>#}
+{#     </section>#}
+{#    </div>#}
+{#   </main>#}
+{#  </div>#}
+{##}
+{#  <script>#}
+{#    const themeCheckbox = document.getElementById("theme-checkbox");#}
+{##}
+{#    if (localStorage.getItem("dashboard-theme") === "light") {#}
+{#        document.body.classList.add("light");#}
+{#        themeCheckbox.checked = true;#}
+{#    }#}
+{##}
+{#    themeCheckbox.addEventListener("change", () => {#}
+{#        document.body.classList.toggle("light");#}
+{#        localStorage.setItem("dashboard-theme", document.body.classList.contains("light") ? "light" : "dark");#}
+{#    });#}
+{##}
+{#    // SEARCH LOGIC#}
+{#    const searchInput = document.getElementById('dashboard-search');#}
+{#    searchInput.addEventListener('input', (e) => {#}
+{#        const term = e.target.value.toLowerCase();#}
+{#        const cards = document.querySelectorAll('.grid-card');#}
+{##}
+{#        cards.forEach(card => {#}
+{#            const title = card.querySelector('h3').textContent.toLowerCase();#}
+{#            const desc = card.querySelector('p').textContent.toLowerCase();#}
+{#            if (title.includes(term) || desc.includes(term)) {#}
+{#                card.style.display = 'block';#}
+{#            } else {#}
+{#                card.style.display = 'none';#}
+{#            }#}
+{#        });#}
+{##}
+{#        document.querySelectorAll('.dashboard-section').forEach(section => {#}
+{#            const visibleCards = section.querySelectorAll('.grid-card[style*="display: block"]');#}
+{#            if(term === "") {#}
+{#                section.style.display = 'block';#}
+{#                cards.forEach(c => c.style.display = 'block');#}
+{#                return;#}
+{#            }#}
+{#            section.style.display = visibleCards.length > 0 ? 'block' : 'none';#}
+{#        });#}
+{#    });#}
+{##}
+{#    const defaultConfig = {#}
+{#        dashboard_title: 'Admin Dashboard',#}
+{#        welcome_message: 'Welcome back, Administrator'#}
+{#    };#}
+{##}
+{#    if (window.elementSdk) {#}
+{#        window.elementSdk.init({#}
+{#            defaultConfig,#}
+{#            onConfigChange: (cfg) => {#}
+{#                document.getElementById('main-title').textContent = cfg.dashboard_title || defaultConfig.dashboard_title;#}
+{#                document.getElementById('welcome-text').textContent = cfg.welcome_message || defaultConfig.welcome_message;#}
+{#            }#}
+{#        });#}
+{#    }#}
+{#  </script>#}
+{# </body>#}
+{#</html>#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-dark: #120c21;
+    --sidebar-bg: #1d1533;
+    --bg-glow: radial-gradient(circle at top right, #2d1b4d, #120c21);
+    --text-main: #ffffff;
+    --text-dim: #b3b3b3;
+    --glass-bg: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.08);
+    --accent: #a855f7;
+}
+
+/* LIGHT MODE */
+body.light {
+    --bg-dark: #f4f6fb;
+    --sidebar-bg: #ffffff;
+    --bg-glow: linear-gradient(135deg, #ffffff, #eef1f7);
+    --text-main: #1e1e1e;
+    --text-dim: #666;
+    --glass-bg: rgba(0,0,0,0.04);
+    --glass-border: rgba(0,0,0,0.08);
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-dark);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard-wrapper {
+    width: 98%;
+    height: 95vh;
+    display: flex;
+    padding: 10px;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 260px;
+    padding: 20px;
+    background: var(--sidebar-bg);
+    border-radius: 20px;
+    color: var(--text-main);
+}
+
+.profile-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-img {
+    width: 80px;
+    height: 80px;
+    background: var(--accent);
+    border-radius: 20px;
+    margin: 0 auto 10px;
+}
+
+.sidebar p {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.menu-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin: 20px 0 10px;
+}
+
+/* 🔲 MENU BOX (USED FOR BOTH MAIN & ACCOUNT) */
+.menu-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 12px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-dim);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.15);
+    color: var(--text-main);
+}
+
+/* ================= MAIN ================= */
+.main-content {
+    flex: 1;
+    margin-left: 10px;
+    background: var(--bg-glow);
+    border-radius: 40px;
+    padding: 40px;
+    overflow-y: auto;
+    color: var(--text-main);
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header-right {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.search-bar {
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: none;
+    background: var(--glass-bg);
+    color: var(--text-main);
+    outline: none;
+    width: 200px;
+}
+
+/* THEME TOGGLE */
+.theme-toggle {
+    width: 46px;
+    height: 24px;
+}
+.theme-toggle input { display: none; }
+.theme-toggle label {
+    display: block;
+    height: 100%;
+    background: #555;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+}
+.theme-toggle label::after {
+    content: "🌙";
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+.theme-toggle input:checked + label {
+    background: var(--accent);
+}
+.theme-toggle input:checked + label::after {
+    transform: translateX(22px);
+    content: "☀️";
+}
+
+/* QUOTE */
+.quote {
+    margin: 0 0 40px;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+/* SECTIONS */
+.dashboard-section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    text-decoration: none;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.4s;
+    min-height: 80px;
+}
+.card:hover {
+    transform: translateY(-5px);
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* IMAGE THUMB */
+.thumb {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+/* SCROLLBAR */
+.main-content::-webkit-scrollbar {
+    width: 8px;
+}
+.main-content::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+}
+
+/* Search functionality */
+.search-container {
+    position: relative;
+}
+
+.search-container .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="profile-section">
+        <div class="profile-img"></div>
+        <h2>Admin Panel</h2>
+        <p>System Management</p>
+    </div>
+
+    <!-- MAIN MENU BOX -->
+    <div class="menu-title">Main Menu</div>
+    <div class="menu-box">
+        <a href="add_department">Add Department</a>
+        <a href="add_bus">Add Bus</a>
+        <a href="add_student">Add Student</a>
+        <a href="add_digital_notice_board">Add Notice Board</a>
+        <a href="update_sem">Update semster</a>
+    </div>
+
+    <!-- ACCOUNT MENU BOX -->
+    <div class="menu-title">Account</div>
+    <div class="menu-box">
+        <a href="change_password_admin">Change Password</a>
+        <a href="/logouts">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <div class="header">
+        <h1>Admin Home</h1>
+        <div class="header-right">
+            <div class="search-container">
+                <input class="search-bar" placeholder="Search records...">
+            </div>
+            <div class="theme-toggle">
+                <input type="checkbox" id="theme">
+                <label for="theme"></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="quote">
+        "Great systems are built with clarity, control, and consistency."
+    </div>
+
+    <!-- SECTIONS -->
+    <div id="dashboard-sections">
+
+        <!-- Department Section -->
+        <section class="dashboard-section">
+            <h2 class="section-title">📁 Department Management</h2>
+            <div class="grid">
+                <a href="add_department" class="card">
+                    <div class="thumb">➕</div>
+                    <div>
+                        <h3>Add Department</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Create new department</p>
+                    </div>
+                </a>
+                <a href="view_department" class="card">
+                    <div class="thumb">👁️</div>
+                    <div>
+                        <h3>View Departments</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Browse all records</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Course Section -->
+        <section class="dashboard-section">
+            <h2 class="section-title">📚 Course Management</h2>
+            <div class="grid">
+                <a href="view_course" class="card">
+                    <div class="thumb">📖</div>
+                    <div>
+                        <h3>View Courses</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Browse academic courses</p>
+                    </div>
+                </a>
+                <a href="view_course_fee" class="card">
+                    <div class="thumb">💰</div>
+                    <div>
+                        <h3>Course Fees</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">View fee structure</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Transport Section -->
+        <section class="dashboard-section">
+            <h2 class="section-title">🚌 Transport Management</h2>
+            <div class="grid">
+                <a href="add_bus" class="card">
+                    <div class="thumb">➕</div>
+                    <div>
+                        <h3>Add Bus</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Register new vehicle</p>
+                    </div>
+                </a>
+                <a href="view_bus" class="card">
+                    <div class="thumb">🚍</div>
+                    <div>
+                        <h3>View Buses</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Manage transport fleet</p>
+                    </div>
+                </a>
+                <a href="view_bus_route" class="card">
+                    <div class="thumb">🗺️</div>
+                    <div>
+                        <h3>Bus Routes</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Route and stop details</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Student Section -->
+        <section class="dashboard-section">
+            <h2 class="section-title">👨‍🎓 Student Management</h2>
+            <div class="grid">
+                <a href="add_student" class="card">
+                    <div class="thumb">➕</div>
+                    <div>
+                        <h3>Add Student</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Enrol new student</p>
+                    </div>
+                </a>
+                <a href="view_student" class="card">
+                    <div class="thumb">👥</div>
+                    <div>
+                        <h3>View Students</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Manage student records</p>
+                    </div>
+                </a>
+                <a href="view_parent" class="card">
+                    <div class="thumb">👨‍👩‍👧</div>
+                    <div>
+                        <h3>View Parents</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Guardian info and contacts</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Payment Section -->
+        <section class="dashboard-section">
+            <h2 class="section-title">💳 Payment & Fees</h2>
+            <div class="grid">
+                <a href="view_bus_payment" class="card">
+                    <div class="thumb">💵</div>
+                    <div>
+                        <h3>Bus Payments</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Transport transaction history</p>
+                    </div>
+                </a>
+                <a href="view_college_payment" class="card">
+                    <div class="thumb">🏦</div>
+                    <div>
+                        <h3>College Payments</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Tuition transaction history</p>
+                    </div>
+                </a>
+                <a href="view_pending_course_fee" class="card">
+                    <div class="thumb">⏳</div>
+                    <div>
+                        <h3>Pending Course Fees</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Outstanding course payments</p>
+                    </div>
+                </a>
+                <a href="view_pending_bus_fee" class="card">
+                    <div class="thumb">⏰</div>
+                    <div>
+                        <h3>Pending Bus Fees</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Outstanding bus payments</p>
+                    </div>
+                </a>
+                <a href="view_notification_college_fee_admin" class="card">
+                    <div class="thumb">🔔</div>
+                    <div>
+                        <h3>Fee Notifications</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Institutional fee alerts</p>
+                    </div>
+                </a>
+                <a href="view_notification_college_bus_fee_admin" class="card">
+                    <div class="thumb">📢</div>
+                    <div>
+                        <h3>Bus Fee Notifications</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Transport fee alerts</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Notices & Complaints Section -->
+        <section class="dashboard-section">
+            <h2 class="section-title">📋 Notices & Complaints</h2>
+            <div class="grid">
+                <a href="view_complaint" class="card">
+                    <div class="thumb">📝</div>
+                    <div>
+                        <h3>View Complaints</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Manage student feedback</p>
+                    </div>
+                </a>
+                <a href="add_digital_notice_board" class="card">
+                    <div class="thumb">➕</div>
+                    <div>
+                        <h3>Add Notice</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Post digital announcement</p>
+                    </div>
+                </a>
+                <a href="view_digital_notice_board" class="card">
+                    <div class="thumb">📋</div>
+                    <div>
+                        <h3>Notice Board</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">View all announcements</p>
+                    </div>
+                </a>
+            </div>
+
+
+            <br>
+            <br>
+             <a href="add_general_notification" class="card">
+                    <div class="thumb">📋</div>
+                    <div>
+                        <h3> Add General notification</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">Add notification</p>
+                    </div>
+                </a>
+            <br><br>
+     <a href="view_general_notification" class="card">
+                    <div class="thumb">📋</div>
+                    <div>
+                        <h3> View General notification</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">View notification</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+</div>
+
+<script>
+const toggle = document.getElementById("theme");
+if (localStorage.getItem("theme") === "light") {
+    document.body.classList.add("light");
+    toggle.checked = true;
+}
+toggle.addEventListener("change", () => {
+    document.body.classList.toggle("light");
+    localStorage.setItem(
+        "theme",
+        document.body.classList.contains("light") ? "light" : "dark"
+    );
+});
+
+// Search functionality
+const searchInput = document.querySelector('.search-bar');
+searchInput.addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase();
+    const cards = document.querySelectorAll('.card');
+    const sections = document.querySelectorAll('.dashboard-section');
+
+    cards.forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const desc = card.querySelector('p').textContent.toLowerCase();
+        if (title.includes(term) || desc.includes(term)) {
+            card.style.display = 'flex';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    sections.forEach(section => {
+        const visibleCards = section.querySelectorAll('.card[style*="display: flex"]');
+        if(term === "") {
+            section.style.display = 'block';
+            cards.forEach(c => c.style.display = 'flex');
+            return;
+        }
+        section.style.display = visibleCards.length > 0 ? 'block' : 'none';
+    });
+});
+</script>
+
+</body>
+</html>

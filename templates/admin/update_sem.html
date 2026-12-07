@@ -1,0 +1,340 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="/update_sem_post">#}
+{#    <table width="423" border="1">#}
+{#      <tr>#}
+{#        <th width="173" height="70" scope="row">Course</th>#}
+{#        <td width="234">#}
+{##}
+{#        <select name="select">#}
+{#                        {% for i in cou %}#}
+{##}
+{#            <option value="{{ i.id }}">{{ i.name }}</option>#}
+{#                        {% endfor %}#}
+{##}
+{#        </select>#}
+{#          </td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th height="48" scope="row">From sem</th>#}
+{#        <td><select name="from_sem">#}
+{#            <option>1</option>#}
+{#            <option>2</option>#}
+{#            <option>3</option>#}
+{#            <option>4</option>#}
+{#            <option>5</option>#}
+{#            <option>6</option>#}
+{#            <option>7</option>#}
+{#            <option>8</option>#}
+{#        </select></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th height="54" scope="row">To semester</th>#}
+{#        <td><select name="to_sem">#}
+{#            <option>1</option>#}
+{#            <option>2</option>#}
+{#            <option>3</option>#}
+{#            <option>4</option>#}
+{#            <option>5</option>#}
+{#            <option>6</option>#}
+{#            <option>7</option>#}
+{#            <option>8</option>#}
+{#        </select></td>#}
+{#      </tr>#}
+{##}
+{#      <tr>#}
+{#        <th height="53" colspan="2" scope="row"><input type="submit" name="button" id="button" value="Add" /></th>#}
+{#      </tr>#}
+{#    </table>#}
+{#  </div>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{##}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Semester Update Form</title>
+<style type="text/css">
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    #form1 {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        overflow: hidden;
+        width: 500px;
+        animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .form-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .form-header h2 {
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: 1px;
+    }
+
+    .form-header p {
+        font-size: 14px;
+        opacity: 0.9;
+        margin-top: 5px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        padding: 20px;
+    }
+
+    tr:not(:last-child) {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    th {
+        text-align: left;
+        padding: 20px;
+        font-weight: 500;
+        color: #555;
+        font-size: 14px;
+        width: 40%;
+        background-color: #fafafa;
+    }
+
+    td {
+        padding: 15px 20px;
+        background-color: white;
+    }
+
+    select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #333;
+        background-color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 20px;
+    }
+
+    select:hover {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+
+    select option {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    input[type="submit"] {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    input[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    input[type="submit"]:active {
+        transform: translateY(0);
+    }
+
+    .button-container {
+        text-align: center;
+        padding: 25px;
+        background: linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);
+    }
+
+    .form-footer {
+        background-color: #fafafa;
+        padding: 15px;
+        text-align: center;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .form-footer p {
+        color: #888;
+        font-size: 12px;
+    }
+
+    /* Custom styling for empty state */
+    select:invalid {
+        color: #999;
+    }
+
+    /* Responsive design */
+    @media (max-width: 600px) {
+        #form1 {
+            width: 100%;
+            margin: 10px;
+        }
+
+        th, td {
+            display: block;
+            width: 100%;
+        }
+
+        th {
+            padding: 15px 20px 5px 20px;
+        }
+
+        td {
+            padding: 5px 20px 15px 20px;
+        }
+
+        tr {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .form-header {
+            padding: 20px;
+        }
+
+        .form-header h2 {
+            font-size: 20px;
+        }
+    }
+</style>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="/update_sem_post">
+    <div class="form-header">
+        <h2>📚 Semester Update</h2>
+        <p>Update course semester details</p>
+    </div>
+
+    <table>
+      <tr>
+        <th scope="row">Course</th>
+        <td>
+        <select name="select" required>
+            <option value="" disabled selected>Select a course</option>
+            {% for i in cou %}
+            <option value="{{ i.id }}">{{ i.name }}</option>
+            {% endfor %}
+        </select>
+          </td>
+      </tr>
+      <tr>
+        <th scope="row">From Semester</th>
+        <td>
+            <select name="from_sem" required>
+                <option value="" disabled selected>Select starting semester</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+            </select>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">To Semester</th>
+        <td>
+            <select name="to_sem" required>
+                <option value="" disabled selected>Select ending semester</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+            </select>
+        </td>
+      </tr>
+    </table>
+
+    <div class="button-container">
+        <input type="submit" name="button" id="button" value="Update Semester" />
+    </div>
+
+    <div class="form-footer">
+        <p>Please verify all information before submitting</p>
+    </div>
+</form>
+
+<!-- Add JavaScript for form validation if needed -->
+<script type="text/javascript">
+    document.getElementById('form1').addEventListener('submit', function(e) {
+        var course = document.querySelector('select[name="select"]').value;
+        var fromSem = document.querySelector('select[name="from_sem"]').value;
+        var toSem = document.querySelector('select[name="to_sem"]').value;
+
+        if (!course || !fromSem || !toSem) {
+            e.preventDefault();
+            alert('Please fill in all fields');
+        } else if (parseInt(fromSem) > parseInt(toSem)) {
+            e.preventDefault();
+            alert('"From Semester" must be less than or equal to "To Semester"');
+        }
+    });
+</script>
+</body>
+</html>

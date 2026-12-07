@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment Transaction History</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f5f7fa; padding: 20px; }
+    .card { max-width: 1200px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); overflow: hidden; }
+    .card-header { background: #4f46e5; color: #fff; padding: 30px; }
+    .card-title { font-size: 28px; margin-bottom: 5px; }
+    .card-subtitle { font-size: 16px; opacity: 0.9; }
+    .filter-form { margin-top: 20px; }
+    .filter-form select, .filter-form input { padding: 6px 12px; margin-left: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background: #f3f4f6; font-weight: 600; }
+    tr:hover { background: #f8fafc; }
+    .status-badge { padding: 6px 12px; border-radius: 50px; font-size: 13px; font-weight: 600; display: inline-block; }
+    .status-paid { background: #d1fae5; color: #065f46; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-unpaid { background: #fee2e2; color: #991b1b; }
+    .empty-state { text-align: center; padding: 50px; color: #64748b; }
+    .print-btn { background: #4f46e5; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; margin-top: 20px; }
+</style>
+<script>
+    function printPage() { window.print(); }
+</script>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title">Payment Transaction History</h1>
+        <p class="card-subtitle">Complete record of all college fee transactions</p>
+
+        <!-- Course Filter -->
+        <form class="filter-form" method="post" action="">
+            {% csrf_token %}
+            <label>Course:</label>
+            <select name="select">
+                <option value="">All Courses</option>
+                {% for c in crs %}
+                    <option value="{{ c.id }}" {% if selected_course == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="Filter">
+        </form>
+    </div>
+
+    <div class="table-section">
+        {% if data %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Student Name</th>
+                    <th>Course Info</th>
+                    <th>Course Semester</th>
+                    <th>Payment Type</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ p.student_name }}</td>
+                    <td>{{ p.notification_college_fee.COURSE_FEE.COURSE.name }}</td>
+                    <td>{{ p.notification_college_fee.COURSE_FEE.semester }}</td>
+                    <td>{{ p.type }}</td>
+                    <td>₹{{ p.amount }}</td>
+                    <td>{{ p.date }}</td>
+                    <td>
+                        <span class="status-badge {% if p.status == 'paid' %}status-paid{% elif p.status == 'pending' %}status-pending{% else %}status-unpaid{% endif %}">
+                            {{ p.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <button class="print-btn" onclick="printPage()">📄 Print Report</button>
+
+        {% else %}
+        <div class="empty-state">
+            <p>No college fee payments found for this selection.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

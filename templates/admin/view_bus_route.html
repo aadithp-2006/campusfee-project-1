@@ -1,0 +1,138 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="">#}
+{#  <div align="center">#}
+{#    <table width="627" border="1">#}
+{#      <tr>#}
+{#        <th width="20" scope="col">S no</th>#}
+{#          <th>Bus No</th>#}
+{#        <th width="123" scope="col">Staring point</th>#}
+{#        <th width="114" scope="col">Ending point</th>#}
+{#        <th width="121" scope="col">Fee</th>#}
+{#        <th width="112" scope="col">Time</th>#}
+{#        <th width="97" scope="col">Action</th>#}
+{#      </tr>#}
+{#        {%  for i in data %}#}
+{#      <tr>#}
+{#        <td>&nbsp;{{ forloop.counter }}</td>#}
+{#          <td>{{ i.BUS.bus_number }}</td>#}
+{#        <td>&nbsp;{{ i.start_point }}</td>#}
+{#        <td>{{ i.end_point }}</td>#}
+{#        <td>{{ i.fee }}</td>#}
+{#        <td>&nbsp;{{ i.time }}</td>#}
+{#        <td><p align="center"><a href="/edit_bus_route/{{ i.id }}">EDIT</a></p>#}
+{#        <p align="center"><a href="/delete_bus_route/{{ i.id }}">DELETE</a></p></td>#}
+{#      </tr>#}
+{#         {% endfor   %}#}
+{#    </table>#}
+{#  </div>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Bus Route Details</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #061a3a, #020c1f);
+    color: #ffffff;
+}
+
+.table-container {
+    width: 90%;
+    margin: 50px auto;
+    background: #081b3d;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #0b2a5b;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+    border-bottom: 1px solid #1e3f75;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    border-bottom: 1px solid #142e5c;
+    color: #dbe7ff;
+}
+
+tr:hover {
+    background: #102f63;
+}
+
+a {
+    color: #4da3ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.action-links p {
+    margin: 4px 0;
+}
+</style>
+</head>
+
+<body>
+
+<form id="form1" name="form1" method="post" action="">
+  <div class="table-container">
+    <table>
+      <tr>
+        <th>S No</th>
+        <th>Bus No</th>
+        <th>Starting Point</th>
+        <th>Ending Point</th>
+        <th>Fee</th>
+        <th>Time</th>
+        <th>Action</th>
+      </tr>
+
+      {% for i in data %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.BUS.bus_number }}</td>
+        <td>{{ i.start_point }}</td>
+        <td>{{ i.end_point }}</td>
+        <td>{{ i.fee }}</td>
+        <td>{{ i.time }}</td>
+        <td class="action-links">
+          <p><a href="/edit_bus_route/{{ i.id }}">EDIT</a></p>
+          <p><a href="/delete_bus_route/{{ i.id }}">DELETE</a></p>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</form>
+
+</body>
+</html>

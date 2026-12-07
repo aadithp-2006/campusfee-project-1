@@ -1,0 +1,150 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="">#}
+{#  <div align="center">#}
+{#    <table width="573" border="1">#}
+{#      <tr>#}
+{#        <th width="20" height="54" scope="col">S no</th>#}
+{#        <th width="78" scope="col">From date</th>#}
+{#        <th width="86" scope="col">To date</th>#}
+{#        <th width="90" scope="col">Due date</th>#}
+{#        <th width="95" scope="col">Fine</th>#}
+{#        <th width="86" scope="col">Fine date</th>#}
+{#                            <th width="86" scope="col">Amount</th>#}
+{##}
+{#        <th width="72" scope="col">Action</th>#}
+{#      </tr>#}
+{#        {% for i in data %}#}
+{#      <tr>#}
+{#        <td height="85">&nbsp;{{ forloop.counter }}</td>#}
+{#        <td>&nbsp;{{ i.from_date }}</td>#}
+{#        <td>&nbsp;{{ i.to_date }}</td>#}
+{#        <td>&nbsp;{{ i.due_date }}</td>#}
+{#        <td>{{ i.fine }}</td>#}
+{#        <td>{{ i.fine_due_date }}</td>#}
+{#                    <td>{{ i.amount }}</td>#}
+{##}
+{#        <td><div align="center">#}
+{#          <p><a href="/edit_notification_college_bus_fee/{{ i.id }}">Edit   </a></p>#}
+{#          <p><a href="/delete_notification_college_bus_fee/{{ i.id }}">Delete</a></p>#}
+{#        </div></td>#}
+{#      </tr>#}
+{#                {% endfor %}#}
+{##}
+{#    </table>#}
+{#  </div>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Notification College Bus Fee</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #061a3a, #020c1f);
+    color: #ffffff;
+}
+
+.table-container {
+    width: 90%;
+    margin: 50px auto;
+    background: #081b3d;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #0b2a5b;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+    border-bottom: 1px solid #1e3f75;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    border-bottom: 1px solid #142e5c;
+    color: #dbe7ff;
+}
+
+tr:hover {
+    background: #102f63;
+}
+
+a {
+    color: #4da3ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.action-links p {
+    margin: 4px 0;
+}
+</style>
+</head>
+
+<body>
+
+<form id="form1" name="form1" method="post" action="">
+  <div class="table-container">
+    <table>
+      <tr>
+        <th>S No</th>
+        <th>Bus No</th>
+        <th>From Date</th>
+        <th>To Date</th>
+        <th>Due Date</th>
+        <th>Fine</th>
+        <th>Fine Date</th>
+        <th>Amount</th>
+        <th>Action</th>
+      </tr>
+
+      {% for i in data %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.from_date }}</td>
+        <td>{{ i.BUS.bus_number }}</td>
+        <td>{{ i.to_date }}</td>
+        <td>{{ i.due_date }}</td>
+        <td>{{ i.fine }}</td>
+        <td>{{ i.fine_due_date }}</td>
+        <td>{{ i.amount }}</td>
+        <td class="action-links">
+{#          <p><a href="/edit_notification_college_bus_fee/{{ i.id }}">EDIT</a></p>#}
+          <p><a href="/delete_notification_college_bus_fee/{{ i.id }}">DELETE</a></p>
+        </td>
+      </tr>
+      {% endfor %}
+
+    </table>
+  </div>
+</form>
+
+</body>
+</html>

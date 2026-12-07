@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pending Course Fee</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #343a40;
+            color: #fff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Pending Course Fee</h2>
+<form method="post" action="/view_pending_course_fee_post">
+    <table>
+        <tr>
+            <td colspan="9" align="right">
+                Course name
+                <select name="select">
+                    {% for i in crs %}
+                        <option value="{{ i.id }}">{{ i.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <input type="submit" value="Filter">
+            </td>
+        </tr>
+    </table>
+</form>
+{% if data %}
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Admission No</th>
+            <th>Place</th>
+            <th>PIN</th>
+            <th>Semester</th>
+            <th>Amount to be paid</th>
+
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for i in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.STUDENT.name }}</td>
+            <td>{{ i.STUDENT.email }}</td>
+            <td>{{ i.STUDENT.phone_no }}</td>
+            <td>{{ i.STUDENT.admission_no }}</td>
+            <td>{{ i.STUDENT.place }}</td>
+            <td>{{ i.STUDENT.pin }}</td>
+            <td>{{ i.notification_college_fee.COURSE_FEE.semester }}</td>
+            <td>{{ i.amount }}</td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <div class="no-data">
+        No pending course fees 🎉
+    </div>
+{% endif %}
+
+</body>
+</html>
