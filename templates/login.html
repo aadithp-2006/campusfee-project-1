@@ -212,7 +212,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
+- {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -355,6 +355,41 @@ main {
   font-size: 14px;
 }
 
+/* Corner App Download Box */
+.app-download-box {
+  position: fixed;
+  bottom: 25px;
+  left: 80px;
+  z-index: 3;
+  background: #fff;
+  padding: 12px 20px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.app-download-box span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.app-download-btn {
+  background: #f28b5b;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-download-btn:hover {
+  background: #d6653c;
+}
+
 @media (max-width: 1000px) {
   main {
     flex-direction: column;
@@ -424,6 +459,11 @@ main {
     </form>
   </div>
 </main>
+
+<div class="app-download-box">
+  <span>Download the Student App Now</span>
+  <a href="https://campusfeeapp.s3.ap-south-1.amazonaws.com/app-release.apk" download class="app-download-btn">Student App</a>
+</div>
 
 </body>
 </html>
